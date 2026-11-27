@@ -90,5 +90,82 @@
 	<script src="assets/js/breakpoints.min.js"></script>
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
+	<script>
+	// Traduction en anglais. Format : "texte français": "texte anglais"
+	(function () {
+		var EN = {
+			"Mes voyages | Danie De Vellis": "My Travels | Danie De Vellis",
+			"Accueil": "Home",
+			"Mes compétences": "My skills",
+			"Mes voyages": "My travels",
+			"Design :": "Design:",
+			"© 2026 Danie De Vellis - BUT TC, IUT Montpellier-Sète": "© 2026 Danie De Vellis - BUT TC (Sales and Marketing), IUT Montpellier-Sète",
+			"J'aime voyager pour découvrir de nouvelles cultures et m'ouvrir à l'international": "I love travelling to discover new cultures and broaden my international outlook",
+			"Photo de mon voyage en Turquie": "Photo from my trip to Turkey",
+			"Turquie": "Turkey",
+			"Un voyage en Turquie qui m'a permis de découvrir une culture riche, entre traditions, histoire et paysages variés.": "A trip to Turkey where I discovered a rich culture, with its traditions, history and varied landscapes.",
+			"Photo de mon voyage en Australie": "Photo from my trip to Australia",
+			"Australie": "Australia",
+			"Un voyage en Australie, à l'autre bout du monde, pour découvrir une nature spectaculaire et un mode de vie très différent du nôtre.": "A trip to Australia, on the other side of the world, to discover spectacular nature and a way of life very different from ours.",
+			"Photo de mon voyage en Suisse": "Photo from my trip to Switzerland",
+			"Suisse": "Switzerland",
+			"Un voyage en Suisse, entre lacs et montagnes, dans un pays où l'on parle plusieurs langues.": "A trip to Switzerland, among lakes and mountains, in a country where several languages are spoken.",
+			"Photo de mon voyage en Espagne": "Photo from my trip to Spain",
+			"Espagne": "Spain",
+			"Un voyage en Espagne, pays voisin mais pourtant dépaysant, pour profiter de sa culture, de sa langue et de son ambiance.": "A trip to Spain, a neighbouring country that still feels like a change of scene, to enjoy its culture, language and atmosphere.",
+			"Photo de mon voyage en Italie": "Photo from my trip to Italy",
+			"Italie": "Italy",
+			"Un voyage en Italie, pour découvrir son patrimoine, sa gastronomie et l'art de vivre à l'italienne.": "A trip to Italy to discover its heritage, its food and the Italian way of life."
+		};
+
+		function traduire(texte) {
+			var cle = texte.replace(/[ \t\r\n]+/g, ' ').trim();
+			if (!Object.prototype.hasOwnProperty.call(EN, cle)) return null;
+			// On garde les espaces avant et après le texte.
+			return texte.match(/^\s*/)[0] + EN[cle] + texte.match(/\s*$/)[0];
+		}
+	
+		// Liste de tout ce qui peut être traduit sur la page.
+		var elements = [];
+		function ajouter(fr, appliquer) {
+			var en = traduire(fr);
+			if (en !== null) elements.push({ fr: fr, en: en, appliquer: appliquer });
+		}
+	
+		ajouter(document.title, function (t) { document.title = t; });
+	
+		var parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		var noeud;
+		while ((noeud = parcours.nextNode())) {
+			if (noeud.parentNode.nodeName === 'SCRIPT') continue;
+			(function (n) {
+				ajouter(n.nodeValue, function (t) { n.nodeValue = t; });
+			})(noeud);
+		}
+	
+		Array.prototype.forEach.call(document.querySelectorAll('[alt], [title]'), function (el) {
+			['alt', 'title'].forEach(function (attr) {
+				if (el.getAttribute(attr)) {
+					ajouter(el.getAttribute(attr), function (t) { el.setAttribute(attr, t); });
+				}
+			});
+		});
+
+		function afficher(langue) {
+			elements.forEach(function (e) { e.appliquer(e[langue]); });
+			document.documentElement.lang = langue;
+			var bouton = document.getElementById('bouton-langue');
+			if (bouton) bouton.textContent = langue === 'fr' ? 'Traduire en anglais' : 'Voir en français';
+		}
+
+		// La langue choisie est gardée d'une page à l'autre.
+		var langue = 'fr';
+		try {
+			if (localStorage.getItem('langue') === 'en') langue = 'en';
+		} catch (e) {}
+
+		afficher(langue);
+	})();
+	</script>
 </body>
 </html>

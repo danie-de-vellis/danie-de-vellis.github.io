@@ -103,5 +103,95 @@
 	<script src="assets/js/breakpoints.min.js"></script>
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
+	<script>
+	// Traduction en anglais. Format : "texte français": "texte anglais"
+	(function () {
+		var EN = {
+			"Mes compétences | Danie De Vellis": "My Skills | Danie De Vellis",
+			"Accueil": "Home",
+			"Mes compétences": "My skills",
+			"Mes voyages": "My travels",
+			"Design :": "Design:",
+			"© 2026 Danie De Vellis - BUT TC, IUT Montpellier-Sète": "© 2026 Danie De Vellis - BUT TC (Sales and Marketing), IUT Montpellier-Sète",
+			"Les savoir-faire développés pendant ma formation, mes stages et mes jobs": "The skills I have developed through my studies, internships and jobs",
+			"Compétences techniques": "Technical skills",
+			"Marketing digital": "Digital marketing",
+			"Compétences relationnelles": "Soft skills",
+			"Organisation et rigueur": "Organisation and attention to detail",
+			"Travail en équipe": "Teamwork",
+			"Réactivité et gestion des imprévus": "Responsiveness and handling the unexpected",
+			"Sens du contact": "People skills",
+			"Adaptabilité et flexibilité": "Adaptability and flexibility",
+			"Mes documents": "My documents",
+			"Pour découvrir mon parcours en détail, consultez mon": "To learn more about my background, see my",
+			"Pour comprendre mes motivations, lisez ma": "To understand what motivates me, read my",
+			"lettre de motivation (PDF)": "cover letter (PDF)",
+			"Mes matières préférées": "My favourite subjects",
+			"J'aime le marketing, et aussi les langues, que je trouve très importantes pour communiquer et travailler dans un monde ouvert sur l'international.": "I enjoy marketing, as well as languages, which I find very important for communicating and working in an international world.",
+			"Mes expériences professionnelles": "My work experience",
+			"Hôtesse d'accueil, bar à cocktails « Le Tub »": "Hostess, “Le Tub” cocktail bar",
+			"Accueil des clients dans un bar à concept": "Welcoming customers to a concept bar",
+			"Présentation de l'établissement et création d'une expérience client originale": "Presenting the venue and creating an original customer experience",
+			"Aisance à l'oral face à un public varié": "Speaking confidently to a varied audience",
+			"Stagiaire, AVL Immobilier (Paris 19": "Intern, AVL Immobilier (Paris 19",
+			"e": "th",
+			"(décembre 2025, 2 semaines)": "(December 2025, 2 weeks)",
+			"Accueil des clients et suivi de dossiers de la visite à l'achat": "Welcoming clients and following their files from viewing to purchase",
+			"Estimations de biens en vente et en location": "Valuing properties for sale and for rent",
+			"Voir le détail dans mon portfolio": "See the details in my portfolio",
+			"Stagiaire, cabinet de sage-femme à Mayotte": "Intern, midwife's practice in Mayotte",
+			"Découverte du suivi des patientes et assistance lors des consultations": "Introduction to patient follow-up and assistance during consultations",
+			"Aide aux tâches administratives simples": "Help with basic administrative tasks"
+		};
+
+		function traduire(texte) {
+			var cle = texte.replace(/[ \t\r\n]+/g, ' ').trim();
+			if (!Object.prototype.hasOwnProperty.call(EN, cle)) return null;
+			// On garde les espaces avant et après le texte.
+			return texte.match(/^\s*/)[0] + EN[cle] + texte.match(/\s*$/)[0];
+		}
+	
+		// Liste de tout ce qui peut être traduit sur la page.
+		var elements = [];
+		function ajouter(fr, appliquer) {
+			var en = traduire(fr);
+			if (en !== null) elements.push({ fr: fr, en: en, appliquer: appliquer });
+		}
+	
+		ajouter(document.title, function (t) { document.title = t; });
+	
+		var parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		var noeud;
+		while ((noeud = parcours.nextNode())) {
+			if (noeud.parentNode.nodeName === 'SCRIPT') continue;
+			(function (n) {
+				ajouter(n.nodeValue, function (t) { n.nodeValue = t; });
+			})(noeud);
+		}
+	
+		Array.prototype.forEach.call(document.querySelectorAll('[alt], [title]'), function (el) {
+			['alt', 'title'].forEach(function (attr) {
+				if (el.getAttribute(attr)) {
+					ajouter(el.getAttribute(attr), function (t) { el.setAttribute(attr, t); });
+				}
+			});
+		});
+
+		function afficher(langue) {
+			elements.forEach(function (e) { e.appliquer(e[langue]); });
+			document.documentElement.lang = langue;
+			var bouton = document.getElementById('bouton-langue');
+			if (bouton) bouton.textContent = langue === 'fr' ? 'Traduire en anglais' : 'Voir en français';
+		}
+
+		// La langue choisie est gardée d'une page à l'autre.
+		var langue = 'fr';
+		try {
+			if (localStorage.getItem('langue') === 'en') langue = 'en';
+		} catch (e) {}
+
+		afficher(langue);
+	})();
+	</script>
 </body>
 </html>

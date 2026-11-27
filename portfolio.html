@@ -112,5 +112,115 @@
 	<script src="assets/js/breakpoints.min.js"></script>
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
+	<script>
+	// Traduction en anglais. Format : "texte français": "texte anglais"
+	(function () {
+		var EN = {
+			"Accueil": "Home",
+			"Mes compétences": "My skills",
+			"Mes voyages": "My travels",
+			"Design :": "Design:",
+			"© 2026 Danie De Vellis - BUT TC, IUT Montpellier-Sète": "© 2026 Danie De Vellis - BUT TC (Sales and Marketing), IUT Montpellier-Sète",
+			"e": "th",
+			"Mes projets": "My projects",
+			"Stage, projets et réalisations de ma formation": "Internship, projects and work from my studies",
+			"Stage chez AVL Immobilier": "Internship at AVL Immobilier",
+			"Mon premier contact avec le monde de l'immobilier : j'y ai découvert comment un client est accompagné de la première visite jusqu'à l'achat.": "My first contact with the world of real estate: I discovered how a client is supported from the first viewing through to the purchase.",
+			"Stage de deux semaines en décembre à l'agence": "Two-week internship in December at the agency",
+			"(Paris 19": "(Paris 19",
+			"). L'image est une diapositive de ma soutenance de stage.": "). The image is a slide from my internship presentation.",
+			"Suivi d'un dossier client de A à Z, de la visite à l'achat": "Following a client file from start to finish, from viewing to purchase",
+			"Tâches administratives et prise de photos des biens": "Administrative tasks and photographing properties",
+			"Visites d'estimation chez les propriétaires, en vente et en location": "Valuation visits to owners, for sales and rentals",
+			"J'ai aussi observé tout le processus de location, jusqu'à la signature du contrat. Ce stage m'a appris la rigueur et le sens de l'écoute.": "I also observed the whole rental process, up to the signing of the contract. This internship taught me to be thorough and to listen carefully.",
+			"Projet transversal Apepú": "Apepú cross-disciplinary project",
+			"Un projet de marketing en équipe pour faire connaître une bière blanche créée par les étudiants de Génie biologique, du slogan jusqu'à l'affiche.": "A team marketing project to promote a wheat beer created by Biological Engineering students, from the slogan to the poster.",
+			"Projet avec nos camarades du": "A project with our fellow students from the",
+			"BUT Génie biologique": "Biological Engineering BUT",
+			", qui ont conçu la bière blanche": ", who created the wheat beer",
+			". Nous avons géré le volet marketing :": ". We handled the marketing side:",
+			"Communication (identité, slogan « Pour ceux qui boivent le soleil », affiche)": "Communication (brand identity, the slogan “Pour ceux qui boivent le soleil” (“For those who drink the sun”), poster)",
+			"Les autres éléments des 4P : produit, prix, distribution": "The other elements of the 4Ps: product, price, place",
+			"Voici l'affiche publicitaire d'Apepú, créée sur": "Here is the Apepú advertising poster, created with",
+			". J'y ai mis en pratique mes compétences en création visuelle : mise en page, identité du produit et mise en valeur du slogan pour attirer l'œil. Cliquez sur l'image pour l'agrandir.": ". I put my visual design skills into practice: layout, product identity and highlighting the slogan to catch the eye. Click on the image to enlarge it.",
+			"SAE : organisation d'un séminaire": "SAE (applied project): organising a seminar",
+			"Une SAE pour apprendre à organiser un événement de A à Z : répartir les rôles, planifier et assurer le suivi avec les intervenants.": "An SAE (applied learning project) on organising an event from start to finish: assigning roles, planning and following up with the speakers.",
+			"Séminaire organisé à l'IUT : des professionnels sont venus raconter leur parcours aux étudiants de première année de TC. Organisation en pôles :": "A seminar held at the IUT: professionals came to share their career paths with first-year Sales and Marketing students. We worked in teams:",
+			"En amont :": "Before:",
+			"communication, informatique, planification": "communication, IT, planning",
+			"Pendant :": "During:",
+			"logistique et suivi, animation et déroulement": "logistics and monitoring, hosting and running the event",
+			"En aval :": "After:",
+			"relation avec les intervenants, bilan": "speaker relations, review",
+			"L'image est la carte mentale de cette organisation.": "The image is the mind map of this organisation.",
+			"Site web « L'Art du Biscuit »": "“L'Art du Biscuit” website",
+			"Un projet de communication digitale où j'ai conçu la vitrine en ligne d'une biscuiterie artisanale, de son identité visuelle à sa page d'accueil.": "A digital communication project in which I designed the online showcase of an artisan biscuit maker, from its visual identity to its home page.",
+			"Site réalisé en cours de": "A website created in my",
+			"communication digitale": "digital communication",
+			"pour une biscuiterie artisanale : identité visuelle, logo, bandeau d'annonce (livraison à Montpellier, -10 % sur la première commande) et page d'accueil.": "class for an artisan biscuit maker: visual identity, logo, announcement banner (delivery in Montpellier, 10% off the first order) and home page.",
+			"L'image est une capture d'écran de la page d'accueil.": "The image is a screenshot of the home page.",
+			"Photomontage réalisé avec GIMP : personnage géant dans une rue de New York": "Photomontage made with GIMP: a giant figure in a New York street",
+			"Création sous GIMP": "GIMP artwork",
+			"Un exercice de retouche d'image pour apprendre à détourer un personnage et à assembler des calques afin d'obtenir un visuel réaliste.": "An image editing exercise on cutting out a figure and combining layers to create a realistic visual.",
+			"Photomontage réalisé avec le logiciel de retouche d'image": "A photomontage made with the image editing software",
+			": un personnage découpé puis redimensionné pour paraître géant au milieu d'une rue de New York.": ": a figure cut out and resized to look like a giant in the middle of a New York street.",
+			"Ce travail m'a permis de découvrir le détourage, la gestion des calques et l'harmonisation des échelles et de la lumière pour un rendu réaliste. Cliquez sur l'image pour l'agrandir.": "This work introduced me to cut-outs, layer management and matching scale and lighting for a realistic result. Click on the image to enlarge it.",
+			"Tableau de ventes et graphique en secteurs réalisés sous Excel": "Sales table and pie chart made in Excel",
+			"Travail sous Excel": "Excel work",
+			"Un exercice pour savoir transformer un tableau de données de ventes en un graphique simple à lire.": "An exercise in turning a table of sales data into an easy-to-read chart.",
+			"Exercice réalisé avec le tableur": "An exercise carried out with the spreadsheet software",
+			": un tableau du nombre de ventes de cinq produits et son graphique en secteurs.": ": a table showing the number of sales of five products, with its pie chart.",
+			"Ce travail m'a permis de saisir des données, de créer un graphique avec les pourcentages de chaque produit et de présenter des résultats de façon claire. Cliquez sur l'image pour l'agrandir.": "This work allowed me to enter data, create a chart showing each product's percentage and present results clearly. Click on the image to enlarge it."
+		};
+
+		function traduire(texte) {
+			var cle = texte.replace(/[ \t\r\n]+/g, ' ').trim();
+			if (!Object.prototype.hasOwnProperty.call(EN, cle)) return null;
+			// On garde les espaces avant et après le texte.
+			return texte.match(/^\s*/)[0] + EN[cle] + texte.match(/\s*$/)[0];
+		}
+	
+		// Liste de tout ce qui peut être traduit sur la page.
+		var elements = [];
+		function ajouter(fr, appliquer) {
+			var en = traduire(fr);
+			if (en !== null) elements.push({ fr: fr, en: en, appliquer: appliquer });
+		}
+	
+		ajouter(document.title, function (t) { document.title = t; });
+	
+		var parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		var noeud;
+		while ((noeud = parcours.nextNode())) {
+			if (noeud.parentNode.nodeName === 'SCRIPT') continue;
+			(function (n) {
+				ajouter(n.nodeValue, function (t) { n.nodeValue = t; });
+			})(noeud);
+		}
+	
+		Array.prototype.forEach.call(document.querySelectorAll('[alt], [title]'), function (el) {
+			['alt', 'title'].forEach(function (attr) {
+				if (el.getAttribute(attr)) {
+					ajouter(el.getAttribute(attr), function (t) { el.setAttribute(attr, t); });
+				}
+			});
+		});
+
+		function afficher(langue) {
+			elements.forEach(function (e) { e.appliquer(e[langue]); });
+			document.documentElement.lang = langue;
+			var bouton = document.getElementById('bouton-langue');
+			if (bouton) bouton.textContent = langue === 'fr' ? 'Traduire en anglais' : 'Voir en français';
+		}
+
+		// La langue choisie est gardée d'une page à l'autre.
+		var langue = 'fr';
+		try {
+			if (localStorage.getItem('langue') === 'en') langue = 'en';
+		} catch (e) {}
+
+		afficher(langue);
+	})();
+	</script>
 </body>
 </html>

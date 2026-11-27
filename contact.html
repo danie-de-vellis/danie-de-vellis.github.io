@@ -79,5 +79,77 @@
 	<script src="assets/js/breakpoints.min.js"></script>
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
+	<script>
+	// Traduction en anglais. Format : "texte français": "texte anglais"
+	(function () {
+		var EN = {
+			"Accueil": "Home",
+			"Mes compétences": "My skills",
+			"Mes voyages": "My travels",
+			"Design :": "Design:",
+			"© 2026 Danie De Vellis - BUT TC, IUT Montpellier-Sète": "© 2026 Danie De Vellis - BUT TC (Sales and Marketing), IUT Montpellier-Sète",
+			"Mon CV": "My CV",
+			"Me contacter": "Contact me",
+			"Une question, une opportunité de stage ou d'alternance ? N'hésitez pas à m'écrire.": "A question, an internship or a work-study opportunity? Feel free to write to me.",
+			"Mes coordonnées": "My contact details",
+			"Mail :": "Email:",
+			"Téléphone :": "Phone:",
+			"Ma lettre de motivation": "My cover letter",
+			"Mes sites de référence": "My reference websites",
+			"HTML5 UP (modèles de sites)": "HTML5 UP (website templates)",
+			"Où me trouver": "Where to find me",
+			"Je suis à Montpellier, à l'IUT Montpellier-Sète.": "I'm in Montpellier, at IUT Montpellier-Sète.",
+			"Carte de l'IUT Montpellier-Sète": "Map of IUT Montpellier-Sète"
+		};
+
+		function traduire(texte) {
+			var cle = texte.replace(/[ \t\r\n]+/g, ' ').trim();
+			if (!Object.prototype.hasOwnProperty.call(EN, cle)) return null;
+			// On garde les espaces avant et après le texte.
+			return texte.match(/^\s*/)[0] + EN[cle] + texte.match(/\s*$/)[0];
+		}
+	
+		// Liste de tout ce qui peut être traduit sur la page.
+		var elements = [];
+		function ajouter(fr, appliquer) {
+			var en = traduire(fr);
+			if (en !== null) elements.push({ fr: fr, en: en, appliquer: appliquer });
+		}
+	
+		ajouter(document.title, function (t) { document.title = t; });
+	
+		var parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		var noeud;
+		while ((noeud = parcours.nextNode())) {
+			if (noeud.parentNode.nodeName === 'SCRIPT') continue;
+			(function (n) {
+				ajouter(n.nodeValue, function (t) { n.nodeValue = t; });
+			})(noeud);
+		}
+	
+		Array.prototype.forEach.call(document.querySelectorAll('[alt], [title]'), function (el) {
+			['alt', 'title'].forEach(function (attr) {
+				if (el.getAttribute(attr)) {
+					ajouter(el.getAttribute(attr), function (t) { el.setAttribute(attr, t); });
+				}
+			});
+		});
+
+		function afficher(langue) {
+			elements.forEach(function (e) { e.appliquer(e[langue]); });
+			document.documentElement.lang = langue;
+			var bouton = document.getElementById('bouton-langue');
+			if (bouton) bouton.textContent = langue === 'fr' ? 'Traduire en anglais' : 'Voir en français';
+		}
+
+		// La langue choisie est gardée d'une page à l'autre.
+		var langue = 'fr';
+		try {
+			if (localStorage.getItem('langue') === 'en') langue = 'en';
+		} catch (e) {}
+
+		afficher(langue);
+	})();
+	</script>
 </body>
 </html>
